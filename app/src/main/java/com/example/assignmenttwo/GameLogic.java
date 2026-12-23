@@ -43,7 +43,15 @@ public class GameLogic {
         this.currentMoleIndex = -1;
 
         for (int i = 0; i < moleViews.size(); i++) {
-            moles.add(new Mole(i, moleViews.get(i)));
+            Mole mole = new Mole(i, moleViews.get(i));
+            mole.getImageView().setOnClickListener(view -> {
+                if (isGameRunning && mole.isVisible()) {
+                    currentScore++;
+                    updateScoreText();
+                    hideMole();
+                }
+            });
+            moles.add(mole);
         }
     }
 
