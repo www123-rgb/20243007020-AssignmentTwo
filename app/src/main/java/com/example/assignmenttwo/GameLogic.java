@@ -1,6 +1,8 @@
 package com.example.assignmenttwo;
 
+import android.app.Activity;
 import android.content.Context;
+import android.content.Intent;
 import android.os.CountDownTimer;
 import android.os.Handler;
 import android.os.Looper;
@@ -82,6 +84,11 @@ public class GameLogic {
                 timerTextView.setText("Timer: 0");
                 isGameRunning = false;
                 stopMoleLoop();
+                if (!((Activity) context).isFinishing()) {
+                    Intent intent = new Intent(context, PlayerActivity.class);
+                    intent.putExtra(PlayerActivity.EXTRA_FINAL_SCORE, currentScore);
+                    context.startActivity(intent);
+                }
             }
         };
         gameTimer.start();
