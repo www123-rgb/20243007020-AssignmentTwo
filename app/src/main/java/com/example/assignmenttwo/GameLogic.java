@@ -99,7 +99,7 @@ public class GameLogic {
         moleRunnable = new Runnable() {
             @Override
             public void run() {
-                if (!isGameRunning) {
+                if (!isGameRunning || ((Activity) context).isFinishing()) {
                     return;
                 }
                 hideMole();
